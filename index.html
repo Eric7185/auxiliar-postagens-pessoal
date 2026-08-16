@@ -1,0 +1,414 @@
+<title>Auxiliar de Postagens Pessoal</title>
+<style>
+  :root {
+    --bg-app: #1a2029;
+    --bg-panel: #212936;
+    --bg-panel-alt: #1e2530;
+    --border: #39465a;
+    --border-light: #4d5f78;
+    --text: #e7ecf3;
+    --text-muted: #8ea0b5;
+    --text-dim: #5c6c80;
+    --accent-blue: #4f8ff7;
+    --accent-green: #2ecc8f;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg-app);
+    color: var(--text);
+    font-family: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .mono {
+    font-family: ui-monospace, 'Cascadia Code', 'JetBrains Mono', Consolas, monospace;
+  }
+
+  a { color: var(--accent-blue); text-decoration-color: rgba(79, 143, 247, 0.4); }
+  a:hover { text-decoration-color: var(--accent-blue); }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent-green); outline-offset: 2px; }
+
+  /* ---------- topo / marca ---------- */
+  header.mast {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 28px;
+    background: rgba(26, 32, 41, 0.92);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand svg { width: 30px; height: 30px; flex: none; }
+  .brand-name { font-size: 15px; font-weight: 600; letter-spacing: 0.01em; }
+
+  nav.toc { display: flex; gap: 4px; flex-wrap: wrap; }
+  nav.toc a {
+    font-family: ui-monospace, 'Cascadia Code', 'JetBrains Mono', Consolas, monospace;
+    font-size: 12.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    padding: 7px 12px;
+    border-radius: 5px;
+    border: 1px solid transparent;
+  }
+  nav.toc a:hover { color: var(--text); border-color: var(--border-light); }
+
+  /* ---------- layout geral ---------- */
+  main { max-width: 1040px; margin: 0 auto; padding: 0 28px 80px; }
+
+  section { padding-top: 64px; scroll-margin-top: 78px; }
+  section + section { border-top: 1px solid var(--border); }
+
+  .eyebrow {
+    font-family: ui-monospace, 'Cascadia Code', 'JetBrains Mono', Consolas, monospace;
+    font-size: 12.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-green);
+    margin: 0 0 10px;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 4vw, 2.9rem);
+    line-height: 1.08;
+    margin: 0 0 8px;
+    text-wrap: balance;
+    font-weight: 700;
+  }
+
+  h2 {
+    font-size: 1.9rem;
+    margin: 0 0 22px;
+    text-wrap: balance;
+    font-weight: 700;
+  }
+
+  h3 {
+    font-family: ui-monospace, 'Cascadia Code', 'JetBrains Mono', Consolas, monospace;
+    font-size: 13.5px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--accent-blue);
+    margin: 30px 0 10px;
+    font-weight: 600;
+  }
+
+  .lede {
+    max-width: 62ch;
+    color: var(--text-muted);
+    font-size: 1.15rem;
+    margin: 0 0 28px;
+  }
+
+  .prose { max-width: 65ch; }
+  .prose p { margin: 0 0 16px; }
+  .prose ul { margin: 0 0 16px; padding-left: 1.2em; }
+  .prose li { margin: 0 0 8px; }
+
+  /* ---------- hero (sobre) ---------- */
+  .hero-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 28px;
+    flex-wrap: wrap;
+    padding-bottom: 36px;
+  }
+  .hero-icon { flex: none; }
+  .hero-icon svg { width: 96px; height: 96px; }
+
+  .fact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 8px 0 40px;
+  }
+  .fact {
+    background: var(--bg-panel);
+    padding: 18px 20px;
+  }
+  .fact .label {
+    font-family: ui-monospace, 'Cascadia Code', 'JetBrains Mono', Consolas, monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 6px;
+  }
+  .fact .value { font-size: 15.5px; color: var(--text); }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: ui-monospace, 'Cascadia Code', 'JetBrains Mono', Consolas, monospace;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: var(--accent-green);
+    background: rgba(46, 204, 143, 0.1);
+    border: 1px solid rgba(46, 204, 143, 0.35);
+    padding: 5px 11px;
+    border-radius: 999px;
+    margin-bottom: 22px;
+  }
+  .badge::before { content: "●"; font-size: 8px; }
+
+  table.scope {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 12px;
+    font-size: 15px;
+  }
+  table.scope th, table.scope td {
+    text-align: left;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  table.scope th {
+    font-family: ui-monospace, 'Cascadia Code', 'JetBrains Mono', Consolas, monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    font-weight: 500;
+  }
+  .scope-wrap { overflow-x: auto; }
+
+  footer {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 40px 28px 60px;
+    color: var(--text-dim);
+    font-size: 13.5px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  footer .mono { letter-spacing: 0.02em; }
+</style>
+
+<header class="mast">
+  <div class="brand">
+    <svg viewBox="0 0 256 256" role="img" aria-label="Ícone do Auxiliar de Postagens Pessoal">
+      <rect x="4" y="4" width="248" height="248" rx="52" fill="#1a2029"/>
+      <rect x="24" y="24" width="208" height="208" rx="32" fill="none" stroke="#4f8ff7" stroke-width="9"/>
+      <polygon points="92,78 92,178 180,128" fill="#2ecc8f"/>
+    </svg>
+    <span class="brand-name">Auxiliar de Postagens Pessoal</span>
+  </div>
+  <nav class="toc">
+    <a href="#sobre">Sobre</a>
+    <a href="#termos">Termos de Serviço</a>
+    <a href="#privacidade">Privacidade</a>
+  </nav>
+</header>
+
+<main>
+
+  <section id="sobre">
+    <div class="hero-top">
+      <div class="hero-icon">
+        <svg viewBox="0 0 256 256" role="img" aria-hidden="true">
+          <rect x="4" y="4" width="248" height="248" rx="52" fill="#1a2029" stroke="#39465a"/>
+          <rect x="24" y="24" width="208" height="208" rx="32" fill="none" stroke="#4f8ff7" stroke-width="9"/>
+          <polygon points="92,78 92,178 180,128" fill="#2ecc8f"/>
+        </svg>
+      </div>
+      <div>
+        <p class="eyebrow">Sobre o aplicativo</p>
+        <h1>Uma ferramenta pessoal de edição e publicação de vídeos</h1>
+        <p class="lede">
+          Aplicativo desktop para Windows, de uso individual, que edita vídeos curtos
+          e os publica diretamente nas contas do próprio usuário no YouTube Shorts e
+          no TikTok, usando exclusivamente as APIs oficiais de cada plataforma.
+        </p>
+      </div>
+    </div>
+
+    <span class="badge">Uso pessoal &nbsp;·&nbsp; um único usuário</span>
+
+    <div class="fact-grid">
+      <div class="fact">
+        <div class="label">Plataforma</div>
+        <div class="value">Windows 10/11 · Python + Tkinter</div>
+      </div>
+      <div class="fact">
+        <div class="label">Distribuição</div>
+        <div class="value">Não publicado — uso próprio, um único usuário</div>
+      </div>
+      <div class="fact">
+        <div class="label">Integrações TikTok</div>
+        <div class="value">Login Kit · Content Posting API</div>
+      </div>
+      <div class="fact">
+        <div class="label">Contato</div>
+        <div class="value"><a href="mailto:geric4835@gmail.com">geric4835@gmail.com</a></div>
+      </div>
+    </div>
+
+    <div class="prose">
+      <p>
+        O programa recebe vídeos já gravados, permite posicioná-los sobre um fundo
+        (moldura), cortar bordas e trechos de duração, e processar vários vídeos de
+        uma vez com a mesma configuração. Depois de editados, o próprio usuário pode
+        publicá-los em suas contas pessoais do YouTube e do TikTok, direto pelo
+        programa — sem precisar copiar arquivos manualmente para cada plataforma.
+      </p>
+      <p>
+        Não é um serviço multiusuário nem uma plataforma aberta a terceiros: é uma
+        ferramenta de produtividade pessoal, usada por uma única pessoa em seu
+        próprio computador, para publicar apenas o próprio conteúdo, nas próprias
+        contas.
+      </p>
+    </div>
+
+    <h3>Como o Login Kit e o Content Posting API são usados</h3>
+    <div class="scope-wrap">
+      <table class="scope">
+        <tr><th>Produto</th><th>Uso no aplicativo</th></tr>
+        <tr>
+          <td>Login&nbsp;Kit</td>
+          <td>Autoriza, via OAuth 2.0, o acesso à própria conta do TikTok do usuário.
+            A autorização é feita pelo navegador padrão do sistema; o aplicativo nunca
+            vê nem armazena a senha da conta.</td>
+        </tr>
+        <tr>
+          <td>Content&nbsp;Posting&nbsp;API (Direct&nbsp;Post)</td>
+          <td>Publica, sob comando explícito do usuário, um vídeo editado localmente
+            na própria conta autorizada — um vídeo por vez, sempre com o título e a
+            legenda revisados pelo usuário antes do envio.</td>
+        </tr>
+      </table>
+    </div>
+  </section>
+
+  <section id="termos">
+    <p class="eyebrow">Termos de Serviço</p>
+    <h2>Termos de Serviço</h2>
+    <div class="prose">
+      <p><em>Última atualização: agosto de 2026.</em></p>
+
+      <h3>1. Natureza do aplicativo</h3>
+      <p>
+        Este é um aplicativo de uso pessoal, desenvolvido e operado por um único
+        usuário para editar e publicar seu próprio conteúdo de vídeo. Não é oferecido
+        como produto, serviço ou aplicativo a terceiros.
+      </p>
+
+      <h3>2. Responsabilidade pelo conteúdo</h3>
+      <p>
+        O usuário é o único responsável pelos vídeos que edita e publica através do
+        aplicativo, incluindo a titularidade dos direitos sobre esse conteúdo e o
+        cumprimento das regras de comunidade e diretrizes de conteúdo de cada
+        plataforma em que publica.
+      </p>
+
+      <h3>3. Uso das APIs de terceiros</h3>
+      <p>
+        O aplicativo se conecta à YouTube Data API v3 e à TikTok Content Posting API
+        apenas para realizar ações explicitamente solicitadas pelo usuário (enviar um
+        vídeo, consultar o status de uma publicação). O uso dessas integrações está
+        sujeito também aos termos de cada plataforma:
+      </p>
+      <ul>
+        <li><a href="https://developers.google.com/youtube/terms/api-services-terms-of-service" target="_blank" rel="noopener">YouTube API Services Terms of Service</a></li>
+        <li><a href="https://www.tiktok.com/legal/tik-tok-developer-terms-of-service" target="_blank" rel="noopener">TikTok Developer Terms of Service</a></li>
+      </ul>
+
+      <h3>4. Garantias</h3>
+      <p>
+        O aplicativo é fornecido "como está", sem garantias de qualquer tipo. Por se
+        tratar de uma ferramenta pessoal, não há acordo de nível de serviço, suporte
+        formal ou disponibilidade garantida.
+      </p>
+
+      <h3>5. Alterações</h3>
+      <p>
+        Estes termos podem ser atualizados conforme o aplicativo evolui. A versão
+        vigente é sempre a publicada nesta página.
+      </p>
+    </div>
+  </section>
+
+  <section id="privacidade">
+    <p class="eyebrow">Política de Privacidade</p>
+    <h2>Política de Privacidade</h2>
+    <div class="prose">
+      <p><em>Última atualização: agosto de 2026.</em></p>
+
+      <h3>1. Onde os dados ficam</h3>
+      <p>
+        Todo o processamento acontece localmente, no computador do próprio usuário.
+        Os vídeos, imagens de fundo e configurações de edição nunca são enviados a
+        nenhum servidor do desenvolvedor — porque esse servidor não existe. O único
+        tráfego de rede que o aplicativo gera é diretamente entre o computador do
+        usuário e as APIs oficiais do YouTube e do TikTok, para autenticação e para o
+        envio do vídeo que o próprio usuário mandou publicar.
+      </p>
+
+      <h3>2. Tokens de acesso (OAuth)</h3>
+      <p>
+        Os tokens obtidos ao autorizar o YouTube e o TikTok são armazenados
+        localmente através do Credential Manager nativo do Windows (criptografado
+        com DPAPI, isolado por usuário do sistema operacional). Eles nunca são
+        gravados em arquivos de texto simples nem enviados a terceiros além da
+        própria plataforma que os emitiu.
+      </p>
+
+      <h3>3. Histórico de publicações</h3>
+      <p>
+        O aplicativo mantém, também localmente, um pequeno banco de dados com o
+        histórico do que já foi publicado (arquivo, plataforma, data e status), usado
+        exclusivamente para evitar publicações duplicadas acidentais. Esse histórico
+        nunca sai do computador do usuário.
+      </p>
+
+      <h3>4. O que não é feito</h3>
+      <ul>
+        <li>Não há coleta de dados de uso, análises (analytics) ou rastreamento.</li>
+        <li>Não há anúncios nem venda ou compartilhamento de dados com terceiros.</li>
+        <li>Não há acesso a dados de outras contas além da autorizada pelo próprio
+          usuário.</li>
+      </ul>
+
+      <h3>5. Revogação de acesso</h3>
+      <p>
+        O usuário pode desconectar as contas a qualquer momento pelo próprio
+        aplicativo, ou revogar o acesso diretamente nas configurações de segurança da
+        conta Google ou do TikTok — o que invalida o token imediatamente do lado da
+        plataforma.
+      </p>
+
+      <h3>6. Contato</h3>
+      <p>
+        Dúvidas sobre esta política podem ser enviadas para
+        <a href="mailto:geric4835@gmail.com">geric4835@gmail.com</a>.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span class="mono">Auxiliar de Postagens Pessoal</span>
+  <span class="mono">Página de apoio ao cadastro do app · TikTok for Developers</span>
+</footer>
